@@ -1,0 +1,25 @@
+name: Windows CI
+on:
+  push:
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows.yml'
+  pull_request:
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore and build
+        run: dotnet build windows/MoonPulse/MoonPulse.csproj --configuration Release
+      - name: Run spectrum tests
+        run: dotnet run --project windows/Tests/Tests.csproj --configuration Release
